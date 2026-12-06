@@ -40,7 +40,7 @@ path = "tests/command_line_parsers.rs"
 harness = false
 
 [target.'cfg(windows)'.dependencies.windows-sys]
-version = "0.61"
+version = "0.101"
 features = [
   "Win32_Foundation",
   "Win32_Globalization",
@@ -56,7 +56,7 @@ features = [
 ]
 
 [target.'cfg(windows)'.dev-dependencies.windows-sys]
-version = "0.61"
+version = "0.101"
 features = ["Win32_System_LibraryLoader", "Win32_UI_Shell"]
 
 [workspace]

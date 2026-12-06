@@ -4,7 +4,7 @@
   "description": "The Quint release that cargo xtask proofs quint runs",
   "license": "MIT OR Apache-2.0",
   "dependencies": {
-    "@informalsystems/quint": "0.34.0"
+    "@informalsystems/quint": "0.35.0"
   },
   "overrides": {
     "adm-zip": "0.6.1"
