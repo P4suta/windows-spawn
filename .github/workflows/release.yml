@@ -43,7 +43,7 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: jq
           cache: false
       - name: Require an annotated tag whose signature GitHub verified
@@ -97,7 +97,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: jq
           cache: false
       - name: Require complete release qualification
@@ -141,7 +141,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           cache: false
       - name: Select release qualification
         id: selection
@@ -192,13 +192,13 @@ jobs:
         run: rustup component add clippy --toolchain "$env:RUSTUP_TOOLCHAIN"
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: jq
           cache: false
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         if: matrix.rust != '1.84.1'
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: python uv
           cache: false
       - name: Lint the native Windows implementation
@@ -264,7 +264,7 @@ jobs:
       - run: rustup toolchain install 1.99.1 --profile minimal
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: jq
           cache: false
       - run: cargo +1.99.1 xtask test
@@ -318,10 +318,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde
         with:
-          version: v2026.11.14
+          version: v2026.12.2
           install_args: rust just
           cache: false
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83  # v2.90.11
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a  # v2.90.12
         with:
           tool: cargo-public-api@0.52.0
       - run: rustup toolchain install (Get-Content public-api/rust-toolchain -Raw).Trim() --profile minimal
@@ -375,7 +375,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         if: matrix.layer == 'quint'
         with:
           node-version: "26"
@@ -414,7 +414,7 @@ jobs:
           [[ "$EXPECTED_REVISION" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$EXPECTED_REVISION"
       - run: rustup toolchain install stable --profile minimal
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83  # v2.90.11
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a  # v2.90.12
         with:
           tool: cargo-cyclonedx@0.5.9
       - run: python -m pip install "reuse[charset-normalizer]==6.2.0"
